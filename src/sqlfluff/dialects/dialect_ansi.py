@@ -731,6 +731,9 @@ ansi_dialect.add(
     # The options after `GRANT <role> TO <grantee>`. Dialects with more role
     # options (e.g. PostgreSQL 16) override this.
     GrantRoleOptionsGrammar=Sequence("WITH", "ADMIN", "OPTION"),
+    # The option prefix in `REVOKE <option> OPTION FOR ...`. Dialects with role
+    # options (e.g. PostgreSQL) override this.
+    RevokeOptionForGrammar=Sequence("GRANT", "OPTION", "FOR"),
     ColumnConstraintDefaultGrammar=OneOf(
         Ref("ShorthandCastSegment"),
         Ref("LiteralGrammar"),
@@ -3840,7 +3843,7 @@ class RevokeStatementSegment(BaseSegment):
 
     match_grammar: Matchable = Sequence(
         "REVOKE",
-        Sequence("GRANT", "OPTION", "FOR", optional=True),
+        Ref("RevokeOptionForGrammar", optional=True),
         OneOf(
             Sequence(
                 Ref("AccessPermissionsSegment"),

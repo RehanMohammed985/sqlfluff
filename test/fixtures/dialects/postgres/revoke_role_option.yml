@@ -1,0 +1,105 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 7ea394e9b96b0de63bd1b1cace41bc11482640be6801feccb5a5b22c2cb03656
+file:
+- statement:
+    access_statement:
+      revoke_statement:
+      - keyword: REVOKE
+      - keyword: ADMIN
+      - keyword: OPTION
+      - keyword: FOR
+      - user_reference:
+          naked_identifier: analysts
+      - keyword: FROM
+      - access_target:
+          role_reference:
+            naked_identifier: dana
+- statement_terminator: ;
+- statement:
+    access_statement:
+      revoke_statement:
+      - keyword: REVOKE
+      - keyword: INHERIT
+      - keyword: OPTION
+      - keyword: FOR
+      - user_reference:
+          naked_identifier: analysts
+      - keyword: FROM
+      - access_target:
+          role_reference:
+            naked_identifier: dana
+- statement_terminator: ;
+- statement:
+    access_statement:
+      revoke_statement:
+      - keyword: REVOKE
+      - keyword: SET
+      - keyword: OPTION
+      - keyword: FOR
+      - user_reference:
+          naked_identifier: analysts
+      - keyword: FROM
+      - access_target:
+          role_reference:
+            naked_identifier: dana
+- statement_terminator: ;
+- statement:
+    access_statement:
+      revoke_statement:
+      - keyword: REVOKE
+      - keyword: ADMIN
+      - keyword: OPTION
+      - keyword: FOR
+      - user_reference:
+          quoted_identifier: '"Data Team"'
+      - keyword: FROM
+      - access_target:
+          role_reference:
+            naked_identifier: dana
+          comma: ','
+          keyword: CURRENT_USER
+      - keyword: CASCADE
+- statement_terminator: ;
+- statement:
+    access_statement:
+      revoke_statement:
+      - keyword: REVOKE
+      - keyword: SET
+      - keyword: OPTION
+      - keyword: FOR
+      - user_reference:
+          naked_identifier: analysts
+      - keyword: FROM
+      - access_target:
+          keyword: SESSION_USER
+      - keyword: RESTRICT
+- statement_terminator: ;
+- statement:
+    access_statement:
+      revoke_statement:
+      - keyword: REVOKE
+      - user_reference:
+          naked_identifier: admin
+      - keyword: FROM
+      - access_target:
+          role_reference:
+            naked_identifier: dana
+- statement_terminator: ;
+- statement:
+    access_statement:
+      revoke_statement:
+      - keyword: REVOKE
+      - keyword: ADMIN
+      - keyword: OPTION
+      - keyword: FOR
+      - user_reference:
+          naked_identifier: admin
+      - keyword: FROM
+      - access_target:
+          role_reference:
+            naked_identifier: dana
+- statement_terminator: ;

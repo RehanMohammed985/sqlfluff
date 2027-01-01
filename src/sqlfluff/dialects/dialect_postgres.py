@@ -922,6 +922,11 @@ postgres_dialect.replace(
             )
         ),
     ),
+    # `GRANT` is for privileges, the others are for role memberships.
+    # https://www.postgresql.org/docs/current/sql-revoke.html
+    RevokeOptionForGrammar=Sequence(
+        OneOf("GRANT", "ADMIN", "INHERIT", "SET"), "OPTION", "FOR"
+    ),
     ArithmeticBinaryOperatorGrammar=ansi_dialect.get_grammar(
         "ArithmeticBinaryOperatorGrammar"
     ).copy(insert=[Ref("HashOperatorSegment")]),
