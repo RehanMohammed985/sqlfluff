@@ -479,7 +479,7 @@ class CreateTableAsStatementSegment(postgres.CreateTableAsStatementSegment):
             OptionallyBracketed(Ref("SelectableGrammar")),
             OptionallyBracketed(Sequence("TABLE", Ref("TableReferenceSegment"))),
             Ref("ValuesClauseSegment"),
-            OptionallyBracketed(Sequence("EXECUTE", Ref("FunctionSegment"))),
+            OptionallyBracketed(Ref("ExecuteStatementSegment")),
         ),
         Ref("WithDataClauseSegment", optional=True),
         Ref("DistributedBySegment", optional=True),

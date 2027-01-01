@@ -3609,7 +3609,7 @@ class CreateTableAsStatementSegment(BaseSegment):
         OneOf(
             OptionallyBracketed(Ref("SelectableGrammar")),
             Ref("ValuesClauseSegment"),
-            OptionallyBracketed("EXECUTE", Ref("FunctionSegment")),
+            OptionallyBracketed(Ref("ExecuteStatementSegment")),
         ),
         Ref("WithDataClauseSegment", optional=True),
     )
@@ -9551,7 +9551,7 @@ class ExecuteStatementSegment(BaseSegment):
     match_grammar = Sequence(
         "EXECUTE",
         Ref("ObjectReferenceSegment"),
-        Bracketed(Delimited(Ref("ExpressionSegment")), optional=True),
+        Bracketed(Delimited(Ref("ExpressionSegment"), optional=True), optional=True),
     )
 
 

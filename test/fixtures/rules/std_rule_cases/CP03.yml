@@ -167,6 +167,15 @@ test_fail_postgres_function_name_in_drop:
     core:
       dialect: postgres
 
+test_pass_postgres_create_table_as_execute:
+  # The name after EXECUTE is a prepared statement, not a function.
+  pass_str: |
+    CREATE TABLE totals AS SELECT SUM(total) FROM orders;
+    CREATE TABLE recent_orders AS EXECUTE recent(30);
+  configs:
+    core:
+      dialect: postgres
+
 test_fail_db2_special_registers:
   # A DB2 special register like CURRENT CLIENT_ACCTNG is a bare function made of
   # keywords, which CP01 checks. CP03 leaves it to CP01 instead of crashing.
