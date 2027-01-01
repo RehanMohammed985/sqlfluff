@@ -645,6 +645,10 @@ postgres_dialect.add(
         Ref("QuotedIdentifierSegment"),
         Ref("NakedIdentifierFullSegment"),
     ),
+    ColumnAliasExpressionGrammar=OneOf(
+        Ref("AliasExpressionSegment"),
+        Ref("AsColumnLabelExpressionSegment"),
+    ),
     DefinitionArgumentValueGrammar=OneOf(
         # This comes from def_arg:
         # https://github.com/postgres/postgres/blob/4380c2509d51febad34e1fac0cfaeb98aaa716c5/src/backend/parser/gram.y#L6331
@@ -2905,6 +2909,21 @@ class SelectClauseSegment(ansi.SelectClauseSegment):
             Ref("MetaCommandQueryBufferSegment"),
         ],
         parse_mode=ParseMode.GREEDY_ONCE_STARTED,
+    )
+
+
+class SelectClauseElementSegment(ansi.SelectClauseElementSegment):
+    """An element in the targets of a select statement.
+
+    Overriding ANSI to allow any keyword as a label after an explicit `AS`.
+    """
+
+    match_grammar = OneOf(
+        Ref("WildcardExpressionSegment"),
+        Sequence(
+            Ref("BaseExpressionElementGrammar"),
+            Ref("ColumnAliasExpressionGrammar", optional=True),
+        ),
     )
 
 
@@ -6735,6 +6754,27 @@ class AliasExpressionSegment(ansi.AliasExpressionSegment):
     )
 
 
+class AsColumnLabelExpressionSegment(ansi.AsAliasExpressionSegment):
+    """An explicit `AS` column label, which may be any keyword.
+
+    PostgreSQL allows any keyword as the label of an output column after `AS`.
+    Table aliases can't be reserved keywords, and labels without `AS` can only be
+    some of them, so those use `AliasExpressionSegment` instead.
+
+    NOTE: Keywords which terminate the select clause (e.g. `FROM` or `LIMIT`) still
+    aren't matched there, because the terminator is found first.
+
+    https://www.postgresql.org/docs/current/queries-select-lists.html#QUERIES-COLUMN-LABELS
+    """
+
+    match_grammar = Sequence(
+        Indent,
+        Ref("AsAliasOperatorSegment"),
+        Ref("SingleIdentifierFullGrammar"),
+        Dedent,
+    )
+
+
 class OperationClassReferenceSegment(ansi.ObjectReferenceSegment):
     """A reference to an operation class."""
 
@@ -6851,7 +6891,7 @@ class InsertStatementSegment(ansi.InsertStatementSegment):
                 Ref("StarSegment"),
                 Sequence(
                     Ref("ExpressionSegment"),
-                    Ref("AsAliasExpressionSegment", optional=True),
+                    Ref("AsColumnLabelExpressionSegment", optional=True),
                 ),
             ),
             Dedent,
@@ -7919,7 +7959,7 @@ class DeleteStatementSegment(ansi.DeleteStatementSegment):
                 Ref("StarSegment"),
                 Sequence(
                     Ref("ExpressionSegment"),
-                    Ref("AliasExpressionSegment", optional=True),
+                    Ref("ColumnAliasExpressionGrammar", optional=True),
                 ),
             ),
             Dedent,
@@ -8024,7 +8064,7 @@ class UpdateStatementSegment(BaseSegment):
                 Ref("StarSegment"),
                 Sequence(
                     Ref("ExpressionSegment"),
-                    Ref("AliasExpressionSegment", optional=True),
+                    Ref("ColumnAliasExpressionGrammar", optional=True),
                 ),
             ),
             Dedent,
@@ -9812,7 +9852,7 @@ class MergeStatementSegment(ansi.MergeStatementSegment):
                         Ref("StarSegment"),
                         Sequence(
                             Ref("ExpressionSegment"),
-                            Ref("AliasExpressionSegment", optional=True),
+                            Ref("ColumnAliasExpressionGrammar", optional=True),
                         ),
                     ),
                     Dedent,
