@@ -198,6 +198,8 @@ redshift_dialect.replace(
         Ref("AliasExpressionSegment"),
     ),
     WellKnownTextGeometrySegment=Nothing(),
+    # Unlike Postgres, Redshift only takes a single table as the `MERGE` source.
+    MergeJoinedSourceGrammar=Nothing(),
     JoinLikeClauseGrammar=Sequence(
         AnySetOf(
             Ref("FromPivotExpressionSegment"),

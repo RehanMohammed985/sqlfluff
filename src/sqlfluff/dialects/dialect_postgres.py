@@ -1259,6 +1259,8 @@ postgres_dialect.replace(
     # PostgreSQL 14+ can name the join columns: `USING (id) AS j`.
     # https://www.postgresql.org/docs/current/sql-select.html
     JoinUsingAliasGrammar=Ref("AsAliasExpressionSegment"),
+    # The source of a `MERGE` can be a joined table, with or without brackets.
+    MergeJoinedSourceGrammar=Ref("FromExpressionSegment"),
     SelectClauseTerminatorGrammar=OneOf(
         "INTO",
         Ref(

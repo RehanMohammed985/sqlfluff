@@ -1,0 +1,594 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 04c0bc72e2063435a13415748bf1fa2afead32979631a3a86c66fb808120ee8f
+file:
+- statement:
+    merge_statement:
+    - keyword: MERGE
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: stock
+    - alias_expression:
+        alias_operator:
+          keyword: AS
+        naked_identifier: t
+    - keyword: USING
+    - from_expression:
+        from_expression_element:
+          table_expression:
+            table_reference:
+              naked_identifier: deliveries
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: d
+        join_clause:
+        - keyword: INNER
+        - keyword: JOIN
+        - from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: items
+            alias_expression:
+              alias_operator:
+                keyword: AS
+              naked_identifier: i
+        - join_on_condition:
+            keyword: 'ON'
+            expression:
+            - column_reference:
+              - naked_identifier: d
+              - dot: .
+              - naked_identifier: item_id
+            - comparison_operator:
+                raw_comparison_operator: '='
+            - column_reference:
+              - naked_identifier: i
+              - dot: .
+              - naked_identifier: id
+    - join_on_condition:
+        keyword: 'ON'
+        expression:
+        - column_reference:
+          - naked_identifier: t
+          - dot: .
+          - naked_identifier: item_id
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - column_reference:
+          - naked_identifier: d
+          - dot: .
+          - naked_identifier: item_id
+    - merge_match:
+        merge_when_matched_clause:
+        - keyword: WHEN
+        - keyword: MATCHED
+        - keyword: THEN
+        - merge_update_clause:
+            keyword: UPDATE
+            set_clause_list:
+              keyword: SET
+              set_clause:
+                column_reference:
+                  naked_identifier: quantity
+                comparison_operator:
+                  raw_comparison_operator: '='
+                expression:
+                - column_reference:
+                  - naked_identifier: t
+                  - dot: .
+                  - naked_identifier: quantity
+                - binary_operator: +
+                - column_reference:
+                  - naked_identifier: d
+                  - dot: .
+                  - naked_identifier: quantity
+        merge_when_not_matched_clause:
+        - keyword: WHEN
+        - keyword: NOT
+        - keyword: MATCHED
+        - keyword: THEN
+        - merge_insert_clause:
+            keyword: INSERT
+            bracketed:
+            - start_bracket: (
+            - column_reference:
+                naked_identifier: item_id
+            - comma: ','
+            - column_reference:
+                naked_identifier: quantity
+            - end_bracket: )
+            values_clause:
+              keyword: VALUES
+              bracketed:
+              - start_bracket: (
+              - expression:
+                  column_reference:
+                  - naked_identifier: i
+                  - dot: .
+                  - naked_identifier: id
+              - comma: ','
+              - expression:
+                  column_reference:
+                  - naked_identifier: d
+                  - dot: .
+                  - naked_identifier: quantity
+              - end_bracket: )
+- statement_terminator: ;
+- statement:
+    merge_statement:
+    - keyword: MERGE
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: stock
+    - keyword: USING
+    - from_expression:
+      - from_expression_element:
+          table_expression:
+            table_reference:
+              naked_identifier: deliveries
+      - join_clause:
+        - keyword: LEFT
+        - keyword: JOIN
+        - from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: items
+        - keyword: USING
+        - bracketed:
+            start_bracket: (
+            naked_identifier: item_id
+            end_bracket: )
+      - join_clause:
+        - keyword: NATURAL
+        - keyword: JOIN
+        - from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: suppliers
+      - join_clause:
+        - keyword: CROSS
+        - keyword: JOIN
+        - from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: warehouses
+            alias_expression:
+              alias_operator:
+                keyword: AS
+              naked_identifier: w
+    - join_on_condition:
+        keyword: 'ON'
+        expression:
+        - column_reference:
+          - naked_identifier: stock
+          - dot: .
+          - naked_identifier: item_id
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - column_reference:
+          - naked_identifier: deliveries
+          - dot: .
+          - naked_identifier: item_id
+        - binary_operator: AND
+        - column_reference:
+          - naked_identifier: stock
+          - dot: .
+          - naked_identifier: warehouse_id
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - column_reference:
+          - naked_identifier: w
+          - dot: .
+          - naked_identifier: id
+    - merge_match:
+        merge_when_matched_clause:
+        - keyword: WHEN
+        - keyword: MATCHED
+        - keyword: THEN
+        - merge_delete_clause:
+            keyword: DELETE
+- statement_terminator: ;
+- statement:
+    merge_statement:
+    - keyword: MERGE
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: stock
+    - alias_expression:
+        alias_operator:
+          keyword: AS
+        naked_identifier: t
+    - keyword: USING
+    - from_expression:
+        bracketed:
+          start_bracket: (
+          from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: deliveries
+            alias_expression:
+              alias_operator:
+                keyword: AS
+              naked_identifier: d
+          join_clause:
+          - keyword: FULL
+          - keyword: OUTER
+          - keyword: JOIN
+          - from_expression_element:
+              table_expression:
+                table_reference:
+                  naked_identifier: items
+              alias_expression:
+                alias_operator:
+                  keyword: AS
+                naked_identifier: i
+          - join_on_condition:
+              keyword: 'ON'
+              expression:
+              - column_reference:
+                - naked_identifier: d
+                - dot: .
+                - naked_identifier: item_id
+              - comparison_operator:
+                  raw_comparison_operator: '='
+              - column_reference:
+                - naked_identifier: i
+                - dot: .
+                - naked_identifier: id
+          end_bracket: )
+    - join_on_condition:
+        keyword: 'ON'
+        expression:
+        - column_reference:
+          - naked_identifier: t
+          - dot: .
+          - naked_identifier: item_id
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - column_reference:
+          - naked_identifier: i
+          - dot: .
+          - naked_identifier: id
+    - merge_match:
+        merge_when_matched_clause:
+        - keyword: WHEN
+        - keyword: MATCHED
+        - keyword: AND
+        - expression:
+            column_reference:
+            - naked_identifier: d
+            - dot: .
+            - naked_identifier: quantity
+            keyword: IS
+            null_literal: 'NULL'
+        - keyword: THEN
+        - keyword: DO
+        - keyword: NOTHING
+        merge_when_not_matched_by_source_clause:
+        - keyword: WHEN
+        - keyword: NOT
+        - keyword: MATCHED
+        - keyword: BY
+        - keyword: SOURCE
+        - keyword: THEN
+        - merge_delete_clause:
+            keyword: DELETE
+    - keyword: RETURNING
+    - expression:
+        function:
+          function_name:
+            function_name_identifier: merge_action
+          function_contents:
+            bracketed:
+              start_bracket: (
+              end_bracket: )
+    - comma: ','
+    - expression:
+        column_reference:
+        - naked_identifier: t
+        - dot: .
+        - naked_identifier: item_id
+    - comma: ','
+    - expression:
+        column_reference:
+        - naked_identifier: d
+        - dot: .
+        - naked_identifier: quantity
+- statement_terminator: ;
+- statement:
+    merge_statement:
+    - keyword: MERGE
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: stock
+    - alias_expression:
+        alias_operator:
+          keyword: AS
+        naked_identifier: t
+    - keyword: USING
+    - from_expression:
+        from_expression_element:
+          bracketed:
+            start_bracket: (
+            table_expression:
+              table_reference:
+                naked_identifier: deliveries
+            alias_expression:
+              alias_operator:
+                keyword: AS
+              naked_identifier: d
+            join_clause:
+              keyword: JOIN
+              from_expression_element:
+                table_expression:
+                  table_reference:
+                    naked_identifier: items
+                alias_expression:
+                  alias_operator:
+                    keyword: AS
+                  naked_identifier: i
+              join_on_condition:
+                keyword: 'ON'
+                expression:
+                - column_reference:
+                  - naked_identifier: d
+                  - dot: .
+                  - naked_identifier: item_id
+                - comparison_operator:
+                    raw_comparison_operator: '='
+                - column_reference:
+                  - naked_identifier: i
+                  - dot: .
+                  - naked_identifier: id
+            end_bracket: )
+        join_clause:
+          keyword: JOIN
+          from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: suppliers
+            alias_expression:
+              alias_operator:
+                keyword: AS
+              naked_identifier: s
+          join_on_condition:
+            keyword: 'ON'
+            expression:
+            - column_reference:
+              - naked_identifier: d
+              - dot: .
+              - naked_identifier: supplier_id
+            - comparison_operator:
+                raw_comparison_operator: '='
+            - column_reference:
+              - naked_identifier: s
+              - dot: .
+              - naked_identifier: id
+    - join_on_condition:
+        keyword: 'ON'
+        expression:
+        - column_reference:
+          - naked_identifier: t
+          - dot: .
+          - naked_identifier: item_id
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - column_reference:
+          - naked_identifier: i
+          - dot: .
+          - naked_identifier: id
+    - merge_match:
+        merge_when_matched_clause:
+        - keyword: WHEN
+        - keyword: MATCHED
+        - keyword: THEN
+        - merge_update_clause:
+            keyword: UPDATE
+            set_clause_list:
+              keyword: SET
+              set_clause:
+              - column_reference:
+                  naked_identifier: supplier_name
+              - comparison_operator:
+                  raw_comparison_operator: '='
+              - column_reference:
+                - naked_identifier: s
+                - dot: .
+                - naked_identifier: name
+- statement_terminator: ;
+- statement:
+    merge_statement:
+    - keyword: MERGE
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: stock
+    - alias_expression:
+        alias_operator:
+          keyword: AS
+        naked_identifier: t
+    - keyword: USING
+    - from_expression:
+        from_expression_element:
+          table_expression:
+            bracketed:
+              start_bracket: (
+              select_statement:
+                select_clause:
+                - keyword: SELECT
+                - select_clause_element:
+                    column_reference:
+                      naked_identifier: item_id
+                - comma: ','
+                - select_clause_element:
+                    function:
+                      function_name:
+                        function_name_identifier: sum
+                      function_contents:
+                        bracketed:
+                          start_bracket: (
+                          expression:
+                            column_reference:
+                              naked_identifier: quantity
+                          end_bracket: )
+                    alias_expression:
+                      alias_operator:
+                        keyword: AS
+                      naked_identifier: total
+                from_clause:
+                  keyword: FROM
+                  from_expression:
+                    from_expression_element:
+                      table_expression:
+                        table_reference:
+                          naked_identifier: deliveries
+                groupby_clause:
+                - keyword: GROUP
+                - keyword: BY
+                - column_reference:
+                    naked_identifier: item_id
+              end_bracket: )
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: d
+        join_clause:
+          keyword: JOIN
+          from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: items
+            alias_expression:
+              alias_operator:
+                keyword: AS
+              naked_identifier: i
+          join_on_condition:
+            keyword: 'ON'
+            expression:
+            - column_reference:
+              - naked_identifier: d
+              - dot: .
+              - naked_identifier: item_id
+            - comparison_operator:
+                raw_comparison_operator: '='
+            - column_reference:
+              - naked_identifier: i
+              - dot: .
+              - naked_identifier: id
+    - join_on_condition:
+        keyword: 'ON'
+        expression:
+        - column_reference:
+          - naked_identifier: t
+          - dot: .
+          - naked_identifier: item_id
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - column_reference:
+          - naked_identifier: d
+          - dot: .
+          - naked_identifier: item_id
+    - merge_match:
+        merge_when_matched_clause:
+        - keyword: WHEN
+        - keyword: MATCHED
+        - keyword: THEN
+        - merge_update_clause:
+            keyword: UPDATE
+            set_clause_list:
+              keyword: SET
+              set_clause:
+              - column_reference:
+                  naked_identifier: quantity
+              - comparison_operator:
+                  raw_comparison_operator: '='
+              - column_reference:
+                - naked_identifier: d
+                - dot: .
+                - naked_identifier: total
+- statement_terminator: ;
+- statement:
+    merge_statement:
+    - keyword: MERGE
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: stock
+    - alias_expression:
+        alias_operator:
+          keyword: AS
+        naked_identifier: t
+    - keyword: USING
+    - from_expression:
+        from_expression_element:
+          table_expression:
+            function:
+              function_name:
+                function_name_identifier: recent_deliveries
+              function_contents:
+                bracketed:
+                  start_bracket: (
+                  expression:
+                    numeric_literal: '7'
+                  end_bracket: )
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: d
+        join_clause:
+          keyword: JOIN
+          from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: items
+            alias_expression:
+              alias_operator:
+                keyword: AS
+              naked_identifier: i
+          join_on_condition:
+            keyword: 'ON'
+            expression:
+            - column_reference:
+              - naked_identifier: d
+              - dot: .
+              - naked_identifier: item_id
+            - comparison_operator:
+                raw_comparison_operator: '='
+            - column_reference:
+              - naked_identifier: i
+              - dot: .
+              - naked_identifier: id
+    - join_on_condition:
+        keyword: 'ON'
+        expression:
+        - column_reference:
+          - naked_identifier: t
+          - dot: .
+          - naked_identifier: item_id
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - column_reference:
+          - naked_identifier: d
+          - dot: .
+          - naked_identifier: item_id
+    - merge_match:
+        merge_when_matched_clause:
+        - keyword: WHEN
+        - keyword: MATCHED
+        - keyword: THEN
+        - merge_update_clause:
+            keyword: UPDATE
+            set_clause_list:
+              keyword: SET
+              set_clause:
+              - column_reference:
+                  naked_identifier: quantity
+              - comparison_operator:
+                  raw_comparison_operator: '='
+              - column_reference:
+                - naked_identifier: d
+                - dot: .
+                - naked_identifier: quantity
+- statement_terminator: ;

@@ -108,17 +108,19 @@ class Selectable:
                             None,
                         )
                     )
-            elif values.children(sp.is_type("from_expression")):
+            if values.children(sp.is_type("from_expression")):
                 # In some dialects (e.g. MySQL) the target table(s) of an
                 # UPDATE are parsed as from_expression(s), so their aliases live
                 # inside from_expression_elements (and join clauses, for
-                # multi-table updates) rather than as direct children. Reuse the
-                # canonical from-clause alias resolution instead of re-deriving
-                # aliases here, so joined and nested targets resolve exactly as
-                # they do in a SELECT.
+                # multi-table updates) rather than as direct children. A MERGE
+                # with a joined source has both: a direct alias for the target
+                # and a from_expression for the source. Reuse the canonical
+                # from-clause alias resolution instead of re-deriving aliases
+                # here, so joined and nested targets resolve exactly as they do
+                # in a SELECT.
                 # https://github.com/sqlfluff/sqlfluff/issues/6147
                 dialect_name = self.dialect.name if self.dialect else None
-                table_aliases = [
+                table_aliases += [
                     alias
                     for _, alias in get_from_clause_aliases(
                         self.selectable, dialect_name

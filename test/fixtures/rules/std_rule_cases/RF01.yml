@@ -685,6 +685,34 @@ test_pass_postgres_merge_with_alias:
     core:
       dialect: tsql
 
+test_pass_postgres_merge_using_join:
+  # A subquery can refer to the target and to each table of a joined source.
+  pass_str: |
+    MERGE INTO stock AS t
+    USING deliveries AS d INNER JOIN items AS i ON d.item_id = i.id
+        ON t.item_id = d.item_id
+    WHEN MATCHED THEN
+        UPDATE SET price = (
+            SELECT max(p.price) FROM prices AS p
+            WHERE p.item_id = i.id AND p.day = d.day AND p.shop_id = t.shop_id
+        )
+  configs:
+    core:
+      dialect: postgres
+
+test_fail_postgres_merge_using_join_unknown_table:
+  fail_str: |
+    MERGE INTO stock AS t
+    USING deliveries AS d INNER JOIN items AS i ON d.item_id = i.id
+        ON t.item_id = d.item_id
+    WHEN MATCHED THEN
+        UPDATE SET price = (
+            SELECT max(p.price) FROM prices AS p WHERE p.item_id = x.id
+        )
+  configs:
+    core:
+      dialect: postgres
+
 test_pass_tsql_nested_join_alias:
   pass_str: |
     SELECT

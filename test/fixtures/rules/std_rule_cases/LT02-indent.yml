@@ -279,6 +279,30 @@ test_pass_indented_using_on_merge_statment_false:
     indentation:
       indented_using_on: false
 
+test_fail_postgres_merge_using_join:
+  # A joined source in a MERGE is indented like the same join in a FROM clause.
+  fail_str: |
+    MERGE INTO t
+    USING
+    u
+    INNER JOIN v
+    ON u.id = v.id
+    ON t.a = u.b
+    WHEN MATCHED THEN
+    DELETE
+  fix_str: |
+    MERGE INTO t
+    USING
+        u
+    INNER JOIN v
+        ON u.id = v.id
+        ON t.a = u.b
+    WHEN MATCHED THEN
+        DELETE
+  configs:
+    core:
+      dialect: postgres
+
 test_pass_indented_using_on_newline_default:
   # By default, ON/USING is level with a join target on its own line.
   pass_str: |

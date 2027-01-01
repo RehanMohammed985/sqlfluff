@@ -451,6 +451,9 @@ ansi_dialect.add(
     # Hookpoint for other dialects
     # e.g. INTO is optional in BIGQUERY
     MergeIntoLiteralGrammar=Sequence("MERGE", "INTO"),
+    # Hookpoint for other dialects
+    # e.g. a joined table as the source in Postgres
+    MergeJoinedSourceGrammar=Nothing(),
     LiteralGrammar=OneOf(
         Ref("QuotedLiteralSegment"),
         Ref("NumericLiteralSegment"),
@@ -3095,22 +3098,28 @@ class MergeStatementSegment(BaseSegment):
         ),
         Dedent,
         "USING",
-        Indent,
         OneOf(
-            Ref("TableReferenceSegment"),
-            Ref("AliasedTableReferenceGrammar"),
             Sequence(
-                Bracketed(
-                    Ref("SelectableGrammar"),
+                Indent,
+                OneOf(
+                    Ref("TableReferenceSegment"),
+                    Ref("AliasedTableReferenceGrammar"),
+                    Sequence(
+                        Bracketed(
+                            Ref("SelectableGrammar"),
+                        ),
+                        Ref("AliasExpressionSegment", optional=True),
+                    ),
+                    Sequence(
+                        Ref("FunctionSegment"),
+                        Ref("AliasExpressionSegment", optional=True),
+                    ),
                 ),
-                Ref("AliasExpressionSegment", optional=True),
+                Dedent,
             ),
-            Sequence(
-                Ref("FunctionSegment"),
-                Ref("AliasExpressionSegment", optional=True),
-            ),
+            # A from_expression has its own indent.
+            Ref("MergeJoinedSourceGrammar"),
         ),
-        Dedent,
         Conditional(Indent, indented_using_on=True),
         Ref("JoinOnConditionSegment"),
         Conditional(Dedent, indented_using_on=True),
